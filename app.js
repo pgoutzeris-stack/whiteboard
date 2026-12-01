@@ -274,7 +274,7 @@ function setAuthMode(mode){
 async function handleLogout(){
   if (document.documentElement.classList.contains('in-iframe')) {
     try {
-      window.parent.postMessage({ type: 'roots-request-signout' }, 'https://pgoutzeris-stack.github.io');
+      window.parent.postMessage({ type: 'roots-request-signout' }, location.origin);
     } catch (_) {}
     return;
   }
@@ -2535,7 +2535,7 @@ async function bootstrap(){
   };
 
   window.addEventListener('message', (e) => {
-    if (e.origin !== 'https://pgoutzeris-stack.github.io') return;
+    if (e.origin !== location.origin) return;
     if (e.data?.type === 'roots-profile-updated' && e.data.profile) {
       applyProfileFromParent(e.data.profile);
     }
